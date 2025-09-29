@@ -1,0 +1,20 @@
+DROP TABLE IF EXISTS FeePayments;
+
+CREATE TABLE FeePayments (
+payment_id INT PRIMARY KEY,
+student_name VARCHAR(100) NOT NULL,
+amount DECIMAL(10,2) NOT NULL,
+payment_date DATE NOT NULL
+);
+
+
+…VALUES (8, 'Anita', 5200.00, '2024-06-09');
+INSERT INTO FeePayments (payment_id, student_name, amount, payment_date)
+VALUES (1, 'DuplicateAgain', 1000.00, '2024-06-10'); -- This will fail
+COMMIT;
+END;
+
+CALL sp_part_d();
+DROP PROCEDURE IF EXISTS sp_part_d;
+
+SHOW COLUMNS FROM FeePayments;
